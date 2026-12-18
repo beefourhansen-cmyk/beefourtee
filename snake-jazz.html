@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Jazz Official Merch — 14 Pop-Art &amp; Holiday Editions | Bee Four Tee</title>
+  <meta name="description" content="Official Snake Jazz LLP merch—All I Want for Christmas Is a Trouser Snake, Per My Last Hiss office mugs, Warhol Pop-Art tees, hoodies, and die-cut stickers. Printed on demand &amp; shipped worldwide via Printful." />
+  <meta property="og:title" content="Snake Jazz Official Merch — 14 Pop-Art, Holiday &amp; Office Satire Editions" />
+  <meta property="og:description" content="Heavyweight Black Tees ($26), Hoodies ($46), 11oz Office Mugs ($20), and Die-Cut Stickers ($7) with Free US/CA Shipping. Instant Stripe Checkout + Printful fulfillment." />
+  <meta property="og:image" content="https://beefourtees.shop/snake-jazz/thumbs/trouser-xmas.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0F0C;
+      --card: #121714;
+      --border: #243028;
+      --gold: #C79D48;
+      --yellow: #FCDC14;
+      --pink: #F21094;
+      --mint: #3AE6D0;
+      --text: #F2EFE6;
+      --muted: #9FAEA4;
+      --mono: 'IBM Plex Mono', monospace;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Space Grotesk', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--border); background: #080B09; position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: baseline; gap: 0.65rem; flex-wrap: wrap; }
+    .brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--yellow); }
+    .brand-sub { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .nav { display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: 0.74rem; }
+    .nav a { color: var(--muted); transition: color 0.15s; }
+    .nav a:hover { color: var(--mint); }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+    .ordered-banner {
+      background: linear-gradient(90deg, #102B1F, #1A2B18); border: 1px solid var(--mint);
+      color: #E8FFF8; padding: 1rem 1.25rem; margin: 1.25rem auto 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero {
+      padding: 2.6rem 0 2rem; border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 10%, rgba(242, 16, 148, 0.14), transparent 48%),
+                  radial-gradient(circle at 18% 90%, rgba(58, 230, 208, 0.10), transparent 45%);
+    }
+    .kicker { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 0.45rem; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; margin-bottom: 0.75rem; font-weight: 400; }
+    .hero h1 em { color: var(--yellow); }
+    .hero p { max-width: 720px; color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; }
+    .perks { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .perk { font-family: var(--mono); font-size: 0.71rem; padding: 0.34rem 0.7rem; border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--text); }
+    .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 1.5rem 0 1.25rem; }
+    .filter-btn {
+      font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.48rem 0.9rem; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: #FFF; }
+    .filter-btn.is-active { background: var(--yellow); color: #0B0F0C; border-color: var(--yellow); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.35rem; padding-bottom: 4rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); display: flex; flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .thumb-wrap { position: relative; aspect-ratio: 1 / 1; background: #101216; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-badge {
+      position: absolute; top: 0.7rem; left: 0.7rem; font-family: var(--mono); font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase; padding: 0.24rem 0.55rem; background: rgba(11,15,12,0.88);
+      border: 1px solid var(--gold); color: var(--yellow);
+    }
+    .card-body { padding: 1.05rem; display: flex; flex-direction: column; flex: 1; gap: 0.55rem; }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .buy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.55rem; }
+    .buy-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0.52rem 0.4rem; border: 1px solid var(--border); background: #171F1B; color: #FFFFFF;
+      font-family: var(--mono); font-size: 0.7rem; text-align: center; transition: all 0.14s; cursor: pointer;
+    }
+    .buy-btn strong { font-size: 0.78rem; color: var(--yellow); }
+    .buy-btn:hover { background: var(--yellow); color: #0B0F0C; border-color: var(--yellow); }
+    .buy-btn:hover strong { color: #0B0F0C; }
+    .buy-btn.is-primary { border-color: rgba(252, 218, 20, 0.55); background: rgba(252, 218, 20, 0.09); }
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem 1.25rem; text-align: center;
+      font-family: var(--mono); font-size: 0.74rem; color: var(--muted);
+    }
+    footer a { color: var(--mint); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="./snake-jazz.html" class="brand-title">Snake Jazz Official Merch</a>
+      <span class="brand-sub">// Fulfilled via Printful &amp; Bee Four Tee</span>
+    </div>
+    <nav class="nav">
+      <a href="https://snake-jazz-llp.web.app/" target="_blank" rel="noopener">Snake Jazz Hub &nearr;</a>
+      <a href="https://snake-jazz-llp.web.app/holiday-card" target="_blank" rel="noopener" style="color:var(--yellow);">Holiday E-Card &nearr;</a>
+      <a href="https://snakejazz.bandcamp.com/" target="_blank" rel="noopener">Bandcamp Lossless &nearr;</a>
+      <a href="./">Bee Four Tee Home</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <div id="orderedBanner" class="ordered-banner" hidden>
+      <div>
+        <strong>ORDER CONFIRMED — THANK YOU FROM JAZZY SNIZZLE!</strong>
+        <span style="display:block;font-size:0.86rem;color:#C4E8DC;margin-top:0.2rem;">Your Snake Jazz merch order is locked in via Stripe and queued for Printful production &amp; shipping. Watch your email for tracking!</span>
+      </div>
+      <a href="https://snake-jazz-llp.web.app/holiday-card" style="font-family:var(--mono);font-size:0.75rem;color:var(--yellow);border:1px solid var(--yellow);padding:0.45rem 0.75rem;">Send a Free Holiday E-Card &nearr;</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">OFFICIAL SNAKE JAZZ LLP COLLECTION // 14 PRINT-READY EDITIONS</span>
+      <h1>Wear the Sibilance. <em>Pop-Art, Holiday &amp; Office Satire.</em></h1>
+      <p>
+        All 14 official Snake Jazz designs printed at 300 DPI and shipped directly to your door via <strong>Printful</strong> with instant <strong>Stripe Checkout</strong> (Apple Pay, Google Pay &amp; Card). Select any item below to pick your size &amp; checkout in 15 seconds.
+      </p>
+      <div class="perks">
+        <span class="perk">FREE US &amp; CANADA SHIPPING INCLUDED</span>
+        <span class="perk">HEAVYWEIGHT BLACK TEES ($26)</span>
+        <span class="perk">PULLOVER HOODIES ($46)</span>
+        <span class="perk">11OZ OFFICE MUGS ($20)</span>
+        <span class="perk">4&times;4 VINYL STICKERS ($7)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="controls" role="group" aria-label="Filter Snake Jazz designs">
+      <button type="button" class="filter-btn is-active" data-cat="all">All 14 Designs</button>
+      <button type="button" class="filter-btn" data-cat="holiday">Holiday &amp; Viral</button>
+      <button type="button" class="filter-btn" data-cat="office">Office Satire</button>
+      <button type="button" class="filter-btn" data-cat="popart">Pop-Art Classics</button>
+      <button type="button" class="filter-btn" data-cat="studio">Minimal &amp; Studio</button>
+    </div>
+
+    <div class="grid" id="merchGrid"></div>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 Snake Jazz LLP &bull; Printed &amp; Fulfilled on Demand via Printful (Bee Four Tee) &bull;
+      <a href="https://snake-jazz-llp.web.app/">snake-jazz-llp.web.app</a> &bull;
+      <a href="https://music.amazon.com/artists/B0FKJM5TCY" target="_blank" rel="noopener">Amazon Music</a> &bull;
+      <a href="https://www.youtube.com/@SnakeJazzOfficial?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var LINKS = {
+        tee: 'https://buy.stripe.com/7sYcN5adA83Xcdr6q97EQ04',
+        hoodie: 'https://buy.stripe.com/5kQfZh4Tgckd91fg0J7EQ05',
+        mug: 'https://buy.stripe.com/00wbJ1clI83X6T79Cl7EQ06',
+        sticker: 'https://buy.stripe.com/cNi14n2L8doh3GVaGp7EQ07'
+      };
+
+      var DESIGNS = [
+        {
+          slug: 'trouser-xmas',
+          cat: 'holiday',
+          badge: 'HOLIDAY FLAGSHIP ★',
+          title: 'All I Want for Christmas Is a Trouser Snake',
+          desc: 'Iconic mint snowflake disc, hot magenta festive ring & Jazzy Snizzle. Ultimate Secret Santa & holiday party statement.',
+          primary: 'tee'
+        },
+        {
+          slug: 'per-my-last-hiss',
+          cat: 'office',
+          badge: 'VIRAL OFFICE MUG ★',
+          title: 'Per My Last Hiss — Snake Jazz LLP',
+          desc: 'Executive brass-framed memorandum: URGENT ALIGNMENT. Built for Zoom calls, coffee mugs, and passive-aggressive deskware.',
+          primary: 'mug'
+        },
+        {
+          slug: 'shedding-paradigm',
+          cat: 'office',
+          badge: 'EXECUTIVE EDITION ★',
+          title: 'Shedding the Old Paradigm (Q4 Alignment)',
+          desc: 'Harvard Serpent Review Q4 Reprint celebrating our corporate-satire audiobook. Emerald velvet & brass emblem.',
+          primary: 'mug'
+        },
+        {
+          slug: 'popart-ring',
+          cat: 'popart',
+          badge: 'SIGNATURE EMBLEM',
+          title: 'Pop-Art Concentric Ring Icon',
+          desc: 'Our verified Apple Music & Amazon Music emblem: yellow, ice mint, and hot magenta concentric rings around Jazzy Snizzle.',
+          primary: 'tee'
+        },
+        {
+          slug: 'diecut-sticker',
+          cat: 'popart',
+          badge: 'ZERO-TEXT STICKER',
+          title: 'Pop-Art Ring Die-Cut Emblem',
+          desc: 'Pure iconic concentric ring silhouette with zero text—engineered for laptops, guitar cases, water bottles, and clean tees.',
+          primary: 'sticker'
+        },
+        {
+          slug: 'warhol-4grid',
+          cat: 'holiday',
+          badge: 'ALBUM ART VIBE',
+          title: 'Warhol 4-Quadrant Pop-Art Grid',
+          desc: 'Sky blue, hot magenta, radiant yellow, and neon green pop-art panels matching the 2026 Holiday Album aesthetic.',
+          primary: 'tee'
+        },
+        {
+          slug: 'constellation',
+          cat: 'popart',
+          badge: 'YOUTUBE HERO ART',
+          title: 'Vinyl Constellation Sunset Sessions',
+          desc: 'Golden record-groove orbits around a glowing magenta-to-gold sunset hero orb and colorful satellite discs.',
+          primary: 'hoodie'
+        },
+        {
+          slug: 'warhol-5strip',
+          cat: 'popart',
+          badge: 'STREETWEAR BAND',
+          title: 'Warhol 5-Strip Color Block Band',
+          desc: 'Five electric vertical panels framing Jazzy Snizzle in crisp high-contrast streetwear and full-wrap mug style.',
+          primary: 'tee'
+        },
+        {
+          slug: 'neon-soundwave',
+          cat: 'studio',
+          badge: 'NEON WORDMARK',
+          title: 'Neon Soundwave Saxophone Logo',
+          desc: 'Horizontal magenta-and-gold neon soundwave emblem built for dark studio hoodies, tees, and bumper stickers.',
+          primary: 'hoodie'
+        },
+        {
+          slug: 'white-studio',
+          cat: 'studio',
+          badge: 'MINIMALIST',
+          title: 'Minimalist White Studio Logo',
+          desc: 'Ultra-clean pure-white Snake Jazz silhouette and editorial wordmark on jet-black heavyweight cotton.',
+          primary: 'hoodie'
+        },
+        {
+          slug: 'velvet-spotlight',
+          cat: 'studio',
+          badge: 'APPLE MUSIC HERO',
+          title: 'Velvet Sunset Spotlight Emblem',
+          desc: 'Midnight jazz lounge spotlight with golden vinyl grooves and hot-magenta sunset halo.',
+          primary: 'tee'
+        },
+        {
+          slug: 'warhol-12panel',
+          cat: 'popart',
+          badge: 'GALLERY PATTERN',
+          title: 'Warhol 12-Panel Pop-Art Pattern',
+          desc: 'Bold 3x4 full-color mosaic of Jazzy Snizzle across six neon palettes—vibrant statement print.',
+          primary: 'tee'
+        },
+        {
+          slug: 'gallery-poster',
+          cat: 'popart',
+          badge: 'GALLERY EDITION',
+          title: 'Gallery Edition Pop-Art Print',
+          desc: 'Museum-framed 4-quadrant pop-art composition with gold editorial typography.',
+          primary: 'hoodie'
+        },
+        {
+          slug: 'studio-notes',
+          cat: 'office',
+          badge: 'EST. 2026',
+          title: 'Studio Notes & Sibilance Brass Frame',
+          desc: 'Obsidian double-brass border framing our Pop-Art Ring emblem for songwriters, producers, and jazz lovers.',
+          primary: 'mug'
+        }
+      ];
+
+      function checkoutUrl(slug, prod) {
+        var ref = 'sj_' + slug + '_' + prod;
+        return LINKS[prod] + '?client_reference_id=' + encodeURIComponent(ref);
+      }
+
+      var grid = document.getElementById('merchGrid');
+      function render(cat) {
+        var list = cat === 'all' ? DESIGNS : DESIGNS.filter(function (d) { return d.cat === cat; });
+        grid.innerHTML = list.map(function (d) {
+          return (
+            '<article class="card" id="' + d.slug + '">' +
+              '<div class="thumb-wrap">' +
+                '<img src="./snake-jazz/thumbs/' + d.slug + '.jpg" alt="' + d.title + '" loading="lazy" />' +
+                '<span class="card-badge">' + d.badge + '</span>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<h2 class="card-title">' + d.title + '</h2>' +
+                '<p class="card-desc">' + d.desc + '</p>' +
+                '<div class="buy-grid">' +
+                  '<a href="' + checkoutUrl(d.slug, 'tee') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'tee' ? ' is-primary' : '') + '">Black Tee<strong>$26</strong></a>' +
+                  '<a href="' + checkoutUrl(d.slug, 'hoodie') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'hoodie' ? ' is-primary' : '') + '">Hoodie<strong>$46</strong></a>' +
+                  '<a href="' + checkoutUrl(d.slug, 'mug') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'mug' ? ' is-primary' : '') + '">11oz Mug<strong>$20</strong></a>' +
+                  '<a href="' + checkoutUrl(d.slug, 'sticker') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'sticker' ? ' is-primary' : '') + '">Sticker<strong>$7</strong></a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          render(btn.getAttribute('data-cat'));
+        });
+      });
+
+      if (new URLSearchParams(window.location.search).get('ordered') === '1') {
+        document.getElementById('orderedBanner').hidden = false;
+      }
+
+      render('all');
+    })();
+  </script>
+</body>
+</html>
