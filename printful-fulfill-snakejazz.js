@@ -7,6 +7,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 for (const l of fs.readFileSync(path.join(__dirname, ".env"), "utf8").split(/\r?\n/)) {
   const i = l.indexOf("=");
@@ -110,11 +111,17 @@ async function run() {
       body: JSON.stringify(pfPayload)
     });
     const pfData = await pfRes.json();
-    console.log(`Order ${s.id} (${ref}, size=${size}) -> Printful HTTP ${pfRes.status}:`, pfData.result?.id || pfData.error?.message || pfData);
+    const amt = ((s.amount_total || 0) / 100).toFixed(2);
+    console.log(`Order ${s.id} (${ref}, $${amt}, size=${size}) -> Printful HTTP ${pfRes.status}:`, pfData.result?.id || pfData.error?.message || pfData);
     if (pfRes.ok) {
-      ledger[s.id] = { timestamp: new Date().toISOString(), ref, size, printfulOrderId: pfData.result?.id, confirmed: CONFIRM };
+      ledger[s.id] = { timestamp: new Date().toISOString(), ref, size, amountUsd: Number(amt), printfulOrderId: pfData.result?.id, confirmed: CONFIRM };
       fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 2));
       created++;
+      try {
+        const msg = `$${amt} USD | ${slug} (${prod}) -> ${addr.city || "Customer"} | Printful #${pfData.result?.id} (${CONFIRM ? "SHIPPING" : "DRAFT"})`;
+        const script = `display notification "${msg.replace(/"/g, '\\"')}" with title "SNAKE JAZZ MERCH SALE!" sound name "Glass"`;
+        execFileSync("osascript", ["-e", script]);
+      } catch (_) {}
     }
   }
   console.log(`Done. New Printful orders submitted: ${created}`);
