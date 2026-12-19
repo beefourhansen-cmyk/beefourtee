@@ -17,6 +17,7 @@ for (const l of fs.readFileSync(path.join(__dirname, ".env"), "utf8").split(/\r?
 
 const STRIPE_KEY = process.env.STRIPE_SECRET_KEY;
 const PRINTFUL_KEY = process.env.PRINTFUL_API_KEY;
+const PRINTFUL_STORE_ID = process.env.PRINTFUL_STORE_ID || "18979212";
 const CONFIRM = process.argv.includes("--confirm");
 const LEDGER = path.join(__dirname, "snakejazz-fulfilled.json");
 
@@ -49,7 +50,7 @@ async function run() {
     const ref = s.client_reference_id || "";
     if (!ref.startsWith("sj_") || s.payment_status !== "paid" || ledger[s.id]) continue;
 
-    const m = ref.match(/^sj_(.+)_(tee|hoodie|mug|sticker)$/);
+    const m = ref.match(/^sj_(.+)_(tee|hoodie|mug|sticker|bundle30)$/);
     if (!m) {
       console.log(`Skipping unrecognized client_reference_id: ${ref}`);
       continue;
@@ -57,35 +58,55 @@ async function run() {
     const [, slug, prod] = m;
     const sizeField = (s.custom_fields || []).find((f) => f.key === "size");
     const size = sizeField?.dropdown?.value || "L";
-    const variantId = prod === "tee" || prod === "hoodie" ? (VARIANTS[prod][size] || VARIANTS[prod].L) : VARIANTS[prod].DEFAULT;
     const printUrl = `https://beefourtees.shop/snake-jazz/print/${slug}.png`;
-    const ship = s.shipping_details || s.customer_details || {};
+    const ship = s.collected_information?.shipping_details || s.shipping_details || s.customer_details || {};
     const addr = ship.address || {};
+
+    const items = prod === "bundle30"
+      ? [
+          {
+            variant_id: VARIANTS.mug.DEFAULT,
+            quantity: 1,
+            name: `Snake Jazz ${slug} (11oz Mug — Holiday Bundle)`,
+            files: [{ type: "default", url: printUrl }]
+          },
+          {
+            variant_id: VARIANTS.sticker.DEFAULT,
+            quantity: 1,
+            name: `Snake Jazz ${slug} (4x4 Sticker — Holiday Bundle)`,
+            files: [{ type: "default", url: printUrl }]
+          }
+        ]
+      : [{
+          variant_id: prod === "tee" || prod === "hoodie" ? (VARIANTS[prod][size] || VARIANTS[prod].L) : VARIANTS[prod].DEFAULT,
+          quantity: 1,
+          name: `Snake Jazz ${slug} (${prod}${prod === "tee" || prod === "hoodie" ? " " + size : ""})`,
+          files: [{ type: "default", url: printUrl }]
+        }];
 
     const pfPayload = {
       external_id: s.id.slice(-32),
       recipient: {
         name: ship.name || s.customer_details?.name || "Snake Jazz Fan",
         address1: addr.line1 || "",
-        address2: addr.line2 || "",
+        address2: addr.line2 && addr.line2 !== addr.line1 ? addr.line2 : "",
         city: addr.city || "",
         state_code: addr.state || "",
         country_code: addr.country || "US",
         zip: addr.postal_code || "",
         email: s.customer_details?.email || ""
       },
-      items: [{
-        variant_id: variantId,
-        quantity: 1,
-        name: `Snake Jazz ${slug} (${prod}${prod === "tee" || prod === "hoodie" ? " " + size : ""})`,
-        files: [{ type: "default", url: printUrl }]
-      }]
+      items
     };
 
     const pfUrl = `https://api.printful.com/orders${CONFIRM ? "?confirm=true" : ""}`;
     const pfRes = await fetch(pfUrl, {
       method: "POST",
-      headers: { Authorization: `Bearer ${PRINTFUL_KEY}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${PRINTFUL_KEY}`,
+        "Content-Type": "application/json",
+        "X-PF-Store-Id": PRINTFUL_STORE_ID
+      },
       body: JSON.stringify(pfPayload)
     });
     const pfData = await pfRes.json();

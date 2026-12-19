@@ -6,7 +6,7 @@
   <title>Snake Jazz Official Merch — 14 Pop-Art &amp; Holiday Editions | Bee Four Tee</title>
   <meta name="description" content="Official Snake Jazz LLP merch—All I Want for Christmas Is a Trouser Snake, Per My Last Hiss office mugs, Warhol Pop-Art tees, hoodies, and die-cut stickers. Printed on demand &amp; shipped worldwide via Printful." />
   <meta property="og:title" content="Snake Jazz Official Merch — 14 Pop-Art, Holiday &amp; Office Satire Editions" />
-  <meta property="og:description" content="Heavyweight Black Tees ($26), Hoodies ($46), 11oz Office Mugs ($20), and Die-Cut Stickers ($7) with Free US/CA Shipping. Instant Stripe Checkout + Printful fulfillment." />
+  <meta property="og:description" content="Heavyweight Black Tees ($26), Hoodies ($46), 11oz Office Mugs ($20), Die-Cut Stickers ($11), and $30 Mug + Sticker Gift Bundles with Free US/CA Shipping. Instant Stripe Checkout + Printful fulfillment." />
   <meta property="og:image" content="https://beefourtees.shop/snake-jazz/thumbs/trouser-xmas.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,6 +88,24 @@
     .buy-btn:hover { background: var(--yellow); color: #0B0F0C; border-color: var(--yellow); }
     .buy-btn:hover strong { color: #0B0F0C; }
     .buy-btn.is-primary { border-color: rgba(252, 218, 20, 0.55); background: rgba(252, 218, 20, 0.09); }
+    .buy-btn.is-bundle { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; padding: 0.58rem 0.78rem; border-color: rgba(58, 230, 208, 0.5); background: rgba(58, 230, 208, 0.08); }
+    .buy-btn.is-bundle strong { color: var(--mint); }
+    .buy-btn.is-bundle:hover { background: var(--mint); color: #0B0F0C; border-color: var(--mint); }
+    .buy-btn.is-bundle:hover strong { color: #0B0F0C; }
+    .fasttrack { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .ft-card { background: linear-gradient(135deg, #131C17, #1A141D); border: 1px solid var(--gold); padding: 1.05rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .ft-card.is-digital { border-color: var(--mint); background: linear-gradient(135deg, #0E1D1B, #121714); }
+    .ft-kicker { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--yellow); }
+    .ft-card.is-digital .ft-kicker { color: var(--mint); }
+    .ft-card h2 { font-size: 1.08rem; color: #FFF; }
+    .ft-card p { font-size: 0.84rem; color: var(--muted); }
+    .ft-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem; }
+    .ft-btn { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; padding: 0.5rem 0.8rem; background: var(--yellow); color: #0B0F0C; border: 1px solid var(--yellow); transition: opacity 0.14s; }
+    .ft-btn:hover { opacity: 0.88; }
+    .ft-btn.is-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .ft-btn.is-outline:hover { border-color: var(--mint); color: var(--mint); opacity: 1; }
+    .ft-card.is-digital .ft-btn { background: var(--mint); border-color: var(--mint); }
+    .ft-card.is-digital .ft-btn.is-outline { background: transparent; color: var(--text); border-color: var(--border); }
     footer {
       border-top: 1px solid var(--border); padding: 2rem 1.25rem; text-align: center;
       font-family: var(--mono); font-size: 0.74rem; color: var(--muted);
@@ -128,15 +146,38 @@
       </p>
       <div class="perks">
         <span class="perk">FREE US &amp; CANADA SHIPPING INCLUDED</span>
+        <span class="perk">$30 MUG + STICKER GIFT BUNDLE ★</span>
         <span class="perk">HEAVYWEIGHT BLACK TEES ($26)</span>
         <span class="perk">PULLOVER HOODIES ($46)</span>
         <span class="perk">11OZ OFFICE MUGS ($20)</span>
-        <span class="perk">4&times;4 VINYL STICKERS ($7)</span>
+        <span class="perk">4&times;4 VINYL STICKERS ($11)</span>
       </div>
     </div>
   </section>
 
   <main class="wrap">
+    <section class="fasttrack" aria-label="Last-Minute Holiday Gift Fast Track">
+      <div class="ft-card">
+        <span class="ft-kicker">★ WHITE ELEPHANT &amp; SECRET SANTA BESTSELLER</span>
+        <h2>$30 Holiday Gift Bundle (11oz Mug + 4&times;4 Sticker)</h2>
+        <p>Shipped free via Printful — pick our two top holiday &amp; office-satire editions in one 15-second checkout.</p>
+        <div class="ft-actions">
+          <a href="https://buy.stripe.com/fZu14n71o2JD3GV3dX7EQ09?client_reference_id=sj_trouser-xmas_bundle30" target="_blank" rel="noopener" class="ft-btn">Trouser Snake Bundle &mdash; $30 &nearr;</a>
+          <a href="https://buy.stripe.com/fZu14n71o2JD3GV3dX7EQ09?client_reference_id=sj_per-my-last-hiss_bundle30" target="_blank" rel="noopener" class="ft-btn is-outline">Per My Last Hiss Bundle &mdash; $30 &nearr;</a>
+        </div>
+      </div>
+      <div class="ft-card is-digital">
+        <span class="ft-kicker">⚡ ZERO SHIPPING WAIT // INSTANT DIGITAL GIFT</span>
+        <h2>Send Snake Jazz Instantly via Bandcamp ($5&ndash;$9)</h2>
+        <p>Need a gift today? Click &ldquo;Send as Gift&rdquo; on Bandcamp for instant lossless downloads + bonus executive PDF.</p>
+        <div class="ft-actions">
+          <a href="https://snakejazz.bandcamp.com/album/all-i-want-for-christmas-is-a-trouser-snake-holiday-edition" target="_blank" rel="noopener" class="ft-btn">Holiday Album ($7) &nearr;</a>
+          <a href="https://snakejazz.bandcamp.com/album/shedding-the-old-paradigm-a-controversial-framework-for-transitional-metamorphosis-audiobook" target="_blank" rel="noopener" class="ft-btn is-outline">Corporate Audiobook ($9) &nearr;</a>
+          <a href="https://snakejazz.bandcamp.com/track/sleeping-brown-snake-breaths-brown-noise-sleep-version-33-min-lossless-master" target="_blank" rel="noopener" class="ft-btn is-outline">33-Min Sleep ($5) &nearr;</a>
+        </div>
+      </div>
+    </section>
+
     <div class="controls" role="group" aria-label="Filter Snake Jazz designs">
       <button type="button" class="filter-btn is-active" data-cat="all">All 14 Designs</button>
       <button type="button" class="filter-btn" data-cat="holiday">Holiday &amp; Viral</button>
@@ -163,7 +204,8 @@
         tee: 'https://buy.stripe.com/7sYcN5adA83Xcdr6q97EQ04',
         hoodie: 'https://buy.stripe.com/5kQfZh4Tgckd91fg0J7EQ05',
         mug: 'https://buy.stripe.com/00wbJ1clI83X6T79Cl7EQ06',
-        sticker: 'https://buy.stripe.com/cNi14n2L8doh3GVaGp7EQ07'
+        sticker: 'https://buy.stripe.com/3cIdR90D04RL7Xb5m57EQ08',
+        bundle30: 'https://buy.stripe.com/fZu14n71o2JD3GV3dX7EQ09'
       };
 
       var DESIGNS = [
@@ -303,7 +345,8 @@
                   '<a href="' + checkoutUrl(d.slug, 'tee') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'tee' ? ' is-primary' : '') + '">Black Tee<strong>$26</strong></a>' +
                   '<a href="' + checkoutUrl(d.slug, 'hoodie') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'hoodie' ? ' is-primary' : '') + '">Hoodie<strong>$46</strong></a>' +
                   '<a href="' + checkoutUrl(d.slug, 'mug') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'mug' ? ' is-primary' : '') + '">11oz Mug<strong>$20</strong></a>' +
-                  '<a href="' + checkoutUrl(d.slug, 'sticker') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'sticker' ? ' is-primary' : '') + '">Sticker<strong>$7</strong></a>' +
+                  '<a href="' + checkoutUrl(d.slug, 'sticker') + '" target="_blank" rel="noopener" class="buy-btn' + (d.primary === 'sticker' ? ' is-primary' : '') + '">Sticker<strong>$11</strong></a>' +
+                  '<a href="' + checkoutUrl(d.slug, 'bundle30') + '" target="_blank" rel="noopener" class="buy-btn is-bundle"><span>Mug + Sticker Gift Bundle</span><strong>$30</strong></a>' +
                 '</div>' +
               '</div>' +
             '</article>'
